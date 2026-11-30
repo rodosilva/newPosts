@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 
 # This script will compare the posts created on Obsidian (located in the current directory)
-# with the posts already published on my blog (located in "/home/rodrigo/myblog/content/en/posts")
+# with the posts already published on my blog (located in "/home/rodo/myblog/content/en/posts")
 
 # ==============================================================================
 # Variables
 # ==============================================================================
 posts=""
 publishedPosts=""
-publishedPostsDirectory="/home/rodrigo/myblog/content/en/posts"
+publishedPostsDirectory="/home/rodo/myblog/content/en/posts"
 newPosts=""
 
 # ==============================================================================

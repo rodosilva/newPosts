@@ -631,4 +631,73 @@ Criterios
 Para copiar datos hacia y desde servicios de almacenamiento de Azure
 ```bash
 # Transferir archivos
-azcopy
+azcopy cp "blockstellart.mp4" "https://mystorageaccount.blob.core.windows.net/my-container/blockstellart.mp4?SAS-token"
+```
+
+**Azure Storage Explorer**
+GUI que permite administrar fácilmente los datos de `Azure`
+
+### Azure File Storage
+Recursos compartidos de archivos en la nube de grado empresarial
+- Recursos compartidos de archivos sin servicio
+- Diseñado para entornos híbridos con File Sync
+- TCO optimizado
+- Compatibilidad con varios protocolos
+
+**Problemas en las instalaciones**
+- Restricciones: Capacidad limitada
+- copias de seguridad: Tiempo y recursos
+- Seguridad: Mantener datos seguros
+- Compartir archivos
+
+**Beneficios**
+- Compartir
+- Gestionado
+- Resiliente
+
+**Escenarios**
+- Híbridos
+- Lift and Shift: Traslada tus almacenamientos de archivos existentes y los servicios relacionados a `Azure`
+
+## AZURE VIRTUAL MACHINES VM
+
+Infraestructura como servicio (IaaS)
+Alquiler de máquinas virtuales
+
+**Características**
+- Balanceo de carga y autoescalado
+- Automatización del aprovisionamiento
+- Administra la conexión y la configuración de la red
+	- Casos de Uso
+		- Procesamiento de datos y análisis
+		- Configuración de instancias VM para actuar como servidores HTTP
+		- Aplicaciones con alto performance
+
+### Creación de VM
+Comandos útiles para Instancias con Ubuntu
+
+```bash
+#!bin/bash
+sudo su
+apt-get -y update
+apt-get -y install nginx
+echo "<h1>Hola Mundo desde $(hostname)</h1>" > /var/www/html/index.html
+```
+**NOTA:** Esto va en `Datos de Usuario`
+
+Se puede eliminar todos los recurso usando la opción de eliminar `grupo de recursos`
+
+### Profundizar
+Detalles de la instancia
+- Nombre
+- Región
+- AZ
+- Imagen
+- Azure Spot: Máquinas que pueden ser interrumpidas, se puede usar para `desarrollo`
+- Cuentas de administrador
+- Reglas de puerto de entrada
+- Disk Storage cifra automáticamente datos en reposo
+- 
+
+
+
