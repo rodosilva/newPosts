@@ -1,6 +1,6 @@
 +++
-date = '2026-12-01T10:00:00-05:00'
-title = 'Probando el MCP Toolkit de Docker'
+date = '2026-12-01T21:28:14-05:00'
+title = 'MCP-Toolkit'
 +++
 
 ## Objetivo
