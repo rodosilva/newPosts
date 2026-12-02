@@ -697,6 +697,15 @@ Detalles de la instancia
 - Cuentas de administrador
 - Reglas de puerto de entrada
 - Disk Storage cifra automáticamente datos en reposo
+- Red virtual
+
+**Equilibrio de Carga**
+`Load balancer` puede ser  configurado
+`Puerta de enlace`
+
+**Administración**
+- Identidad
+- Entra ID
 - 
 
 
