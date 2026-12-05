@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 
-# This script will compare the posts created on Obsidian (located in the current directory)
-# with the posts already published on my blog (located in "/home/rodo/myblog/content/en/posts")
+# This script compares posts created on Obsidian (located in the current directory)
+# with posts already published on my blog (located in "$HOME/myblog/content/en/posts")
 
 # ==============================================================================
 # Variables
 # ==============================================================================
 posts=""
 publishedPosts=""
-publishedPostsDirectory="/home/rodo/myblog/content/en/posts"
+publishedPostsDirectory="$HOME/myblog/content/en/posts"
 newPosts=""
 
 # ==============================================================================
@@ -20,12 +20,12 @@ runCopyOver() {
   while read -r line
   do
     echo -e "Deploying the post: \n$line"
-    mkdir $publishedPostsDirectory/"$line"
-    cp "$line"/* $publishedPostsDirectory/"$line"/
-    mv $publishedPostsDirectory/"$line"/*.md $publishedPostsDirectory/"$line"/index.md
-    echo -e "$banner\r\r$(cat $publishedPostsDirectory/"$line"/index.md)" > $publishedPostsDirectory/"$line"/index.md
-    sed -i -E 's/ReplaceWithTheTitle/'"$line"'/g' $publishedPostsDirectory/"$line"/index.md
-    rsync -av $publishedPostsDirectory/"$line"/ "$line"/
+    mkdir "$publishedPostsDirectory/$line"
+    cp "$line"/* "$publishedPostsDirectory/$line"/
+    mv "$publishedPostsDirectory/$line"/*.md "$publishedPostsDirectory/$line"/index.md
+    echo -e "$banner\r\r$(cat "$publishedPostsDirectory/$line"/index.md)" > "$publishedPostsDirectory/$line"/index.md
+    sed -i -E 's/ReplaceWithTheTitle/'"$line"'/g' "$publishedPostsDirectory/$line"/index.md
+    rsync -av "$publishedPostsDirectory/$line"/ "$line"/
   done <<< "$newPosts"
 
 }
@@ -36,7 +36,7 @@ runRsync() {
   for p in $posts
   do
     echo -e "Syncing the post: \n$p"
-    rsync -av "$p"/ $publishedPostsDirectory/"$p"/
+    rsync -av "$p"/ "$publishedPostsDirectory/$p"/
   done
 }
 
@@ -51,7 +51,7 @@ echo -e "$posts" > /tmp/posts.txt
 # ==============================================================================
 # Getting the existing posts on my blog: https://rodosilva.github.io/myblog/posts/
 # ==============================================================================
-publishedPosts=$(ls -l $publishedPostsDirectory | grep -E '^d' | awk '{print $9, $10}')
+publishedPosts=$(ls -l "$publishedPostsDirectory" | grep -E '^d' | awk '{print $9, $10}')
 echo "=============================="
 echo -e "Published Posts are: \n$publishedPosts"
 echo -e "$publishedPosts" > /tmp/publishedPosts.txt
